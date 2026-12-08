@@ -14,8 +14,7 @@ USER = "rev4n7"
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WIDTH = 54  # characters per info line, so the dot leaders line up in any monospace font
 CARDS = {
-    "dark_mode.svg": dict(rule="#2c2932", title="#e5383b", label="#ff6a3d", dots="#3b3741", value="#ece6da"),
-    "light_mode.svg": dict(rule="#d3ccc0", title="#b3001b", label="#c0451f", dots="#b9b2a6", value="#17161a"),
+    "card.svg": dict(rule="#ddd7cd", title="#16130F", label="#16130F", dots="#c4bdb2", value="#16130F"),
 }
 
 
