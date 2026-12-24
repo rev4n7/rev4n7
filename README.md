@@ -13,5 +13,5 @@
     <source media="(prefers-color-scheme: dark)" srcset="art/stats-dark.svg">
     <img src="art/stats-light.svg" width="100%" alt="Stock-style charts of uptime, public repos and commits, and the languages used. Updated daily.">
   </picture><br>
-  <sub>The waves are real: Verilog I wrote, reading “rev4n7” in ASCII and flagging every 1011.</sub>
+  <sub>The waveform is real output from my Mealy sequence detector in Verilog. It reads “rev4n7” bit by bit and marks every 1011 it finds.</sub>
 </p>
