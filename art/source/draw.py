@@ -2,9 +2,9 @@
 
     python3 draw.py
 
-header   the REV4N7 black hole bending a real waveform: rev4n7/seq-detector reading "rev4n7" in ASCII and
-         flagging every 1011. The waves come from header.vcd, which tb_header.v writes:
-             iverilog -o header.vvp tb_header.v seq_universal.v seq_mealy.v && vvp header.vvp
+header   the REV4N7 black hole bending a real waveform: the Mealy machine in rev4n7/seq-detector reading
+         "rev4n7" in ASCII and flagging every 1011. The waves come from header.vcd, which tb_header.v writes:
+             iverilog -o header.vvp tb_header.v seq_mealy.v && vvp header.vvp
 stats    uptime, repos and commits charted like stocks, and languages as a bus signal, from stats.json.
          .github/scripts/update_stats.py refreshes it every day and redraws only these pictures.
 """
@@ -119,8 +119,9 @@ class Header:
         self.size, self.e, self.pan, self.rest = size, einstein, pan, rest
         self.wire, self.thin, self.letter, self.label = *pens, letter, label
         v, dut = read_vcd(HERE / "header.vcd"), "tb_header.dut."
-        self.lanes = ([("clk", v[dut + "clk"])] if clock else []) + [("in", v[dut + "in"])] + [
-            (f"last3[{n}]", one_bit(v[dut + "last3"], n)) for n in range(3)] + [("out", v[dut + "out"])]
+        state = v[dut + "p_state"]                      # out is high when both state bits and in are
+        self.lanes = ([("clk", v[dut + "clk"])] if clock else []) + [
+            ("in", v[dut + "in"]), ("p_state[1]", one_bit(state, 1)), ("p_state[0]", one_bit(state, 0)), ("out", v[dut + "out"])]
         above = 3 if clock else 2                       # signals that pass above the logo
         self.cy = top + (above - 1) * pitch + amp + (pitch - amp) / 2
         self.bottom = top + (len(self.lanes) - 1) * pitch + amp
@@ -255,12 +256,12 @@ class Header:
 
 
 def header(theme):
-    return Header(theme, 846, 412, x0=72, bit=16, top=113, pitch=36, amp=19, size=1.16, einstein=124, pan=(262, 690), rest=610,
+    return Header(theme, 846, 392, x0=84, bit=15.75, top=109, pitch=38, amp=20, size=1.16, einstein=124, pan=(268, 690), rest=610,
                   pens=(1.8, 1.1), letter=12.5, label=8.8).draw()
 
 
 def header_phone(theme):
-    return Header(theme, 360, 272, x0=50, bit=6.4, top=76, pitch=27, amp=14, size=.67, einstein=73, pan=(130, 274), rest=250,
+    return Header(theme, 360, 242, x0=63, bit=6.15, top=73, pitch=30, amp=15, size=.67, einstein=73, pan=(138, 276), rest=250,
                   pens=(1.5, 1), letter=10, label=7.4, step=5, clock=False).draw()
 
 
